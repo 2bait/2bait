@@ -1,6 +1,6 @@
 'use client'
 import useDarkMode from "@/src/useDarkMode";
-import React, { FC, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import NavigationLink from "./navigation_link";
 //import { usePathname } from 'next/navigation'
@@ -21,7 +21,7 @@ export default function Navigation({ navigation }: NavigationProps) {
 
     const [visibleSection, setVisibleSection] = useState("welcome");
     const [isOpen, setOpen] = useState(false);
-    const { isDarkMode, toggleDarkMode, resetToSystem } = useDarkMode();
+    const { isDarkMode, toggleDarkMode } = useDarkMode();
 
     useEffect(() => {
         const targetSections = document.querySelectorAll("section");

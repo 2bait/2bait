@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React from 'react';
 import { ResumePublication } from "../../../src/data/types";
 import RenderableComponent from '../shared/renderableComponent';
 import Section from '../shared/section';

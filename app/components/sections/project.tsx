@@ -9,7 +9,7 @@ type ProjectEntryProps = {
 type ProjectSectionProps = {
     publications: ResumeProject[]
 }
-export function ProjectEntry({ entry }: ProjectEntryProps) {
+export function ProjectEntry(_props: ProjectEntryProps) {
 
     return (
         <div className='columns project-item'>

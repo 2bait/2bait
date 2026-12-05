@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React from 'react';
 import { ResumeSkill, ResumeSkillDetail } from "../../../src/data/types";
 import Section from "../shared/section";
 import { TextHighlight } from '../shared/textHighlight';

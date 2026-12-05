@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React from 'react';
 import { SocialProfile } from "../../src/data/types";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
 
@@ -7,7 +7,6 @@ type SocialMediaProps = {
 }
 
 export function mapIcon(socialMedia: string) {
-    const media = socialMedia.replace(/ /g, '-');
     switch (socialMedia) {
         case 'email':
             return (
@@ -34,7 +33,7 @@ export function mapIcon(socialMedia: string) {
     }
 }
 
-export default function SocialMedia({ profiles = [] }: SocialMediaProps) {
+export default function SocialMedia({ profiles }: SocialMediaProps) {
 
     return (
         <div className="footer-social">

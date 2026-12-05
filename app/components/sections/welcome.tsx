@@ -2,10 +2,7 @@ import Section from '../shared/section';
 import Banner from '../banner';
 import Link from 'next/link'
 
-type WelcomeProps = {
-};
-
-export default function Welcome({ }: WelcomeProps) {
+export default function Welcome() {
   return (
     <Section id="welcome" className="section-hero" >
       <div className="hero-left fade-in-up">

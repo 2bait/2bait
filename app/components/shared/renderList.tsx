@@ -7,9 +7,9 @@ type RenderListProps = {
   className?: string;
 };
 
-const RenderList: FC<RenderListProps> = ({ items = [], className }) => {
+const RenderList: FC<RenderListProps> = ({ items, className }) => {
   return (
-    <ul className={`${className}`}>
+    <ul className={className}>
       {items.map((item, itemIndex) => (
         <li
           key={itemIndex}

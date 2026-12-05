@@ -2,9 +2,7 @@ import Section from '../shared/section';
 import ContactForm from './contact_form';
 import { TextHighlight } from '../shared/textHighlight';
 
-type ContactSectionProps = {
-}
-export default function ContactSection({ }: ContactSectionProps) {
+export default function ContactSection() {
     return (
         <Section id="contact" title="Contact"
             subtitle={<>

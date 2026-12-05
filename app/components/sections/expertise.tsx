@@ -1,14 +1,10 @@
-import { Renderable } from '../../../src/data/types';
 import Section from '../shared/section';
 import { TextHighlight } from '../shared/textHighlight';
 
-type ExpertiseSectionProps = {
-};
-
-type ExpertiseEntryProps = {
-  title: string;
-  content: Renderable[];
-};
+// type ExpertiseEntryProps = {
+//   title: string;
+//   content: Renderable[];
+// };
 
 // const ExpertiseEntry: FC<ExpertiseEntryProps> = ({ title, content }) => {
 //     const [expertiseOpen, setExpertiseOpen] = useState<boolean>(false);
@@ -30,7 +26,7 @@ type ExpertiseEntryProps = {
 //     );
 // };
 
-export default function ExpertiseSection({ }: ExpertiseSectionProps) {
+export default function ExpertiseSection() {
 
   return (
     <Section id="expertise" title="Expertise" subtitle={<>

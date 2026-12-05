@@ -1,9 +1,6 @@
-import React, { FC } from 'react';
+import React from 'react';
 
-type ContactFormProps = {
-};
-
-export default function ContactForm ({}:ContactFormProps) {
+export default function ContactForm() {
 
     return (
         <form
@@ -27,7 +24,7 @@ export default function ContactForm ({}:ContactFormProps) {
                 </div>
                 <div className="form-field">
                     <label htmlFor="title">Title</label>
-                    <input id="title" name="title" type="text" autoComplete='title' />
+                    <input id="title" name="title" type="text" autoComplete='organization-title' />
                 </div>
             </div>
             <div className="form-row">

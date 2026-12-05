@@ -1,9 +1,7 @@
 import React, { FC } from 'react';
 import Navigation from './navigation';
-type WrapperProps = {
-};
 
-const Header: FC<WrapperProps> = ({ }) => {    
+const Header: FC = () => {
 
     return (
 
