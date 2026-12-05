@@ -3,7 +3,7 @@ import useDarkMode from "@/src/useDarkMode";
 import React, { useEffect, useState } from "react";
 
 import NavigationLink from "./navigation_link";
-//import { usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { FaBars, FaXmark } from "react-icons/fa6";
 
 
@@ -22,6 +22,7 @@ export default function Navigation({ navigation }: NavigationProps) {
     const [visibleSection, setVisibleSection] = useState("welcome");
     const [isOpen, setOpen] = useState(false);
     const { isDarkMode, toggleDarkMode } = useDarkMode();
+    const pathname = usePathname();
 
     useEffect(() => {
         const targetSections = document.querySelectorAll("section");
@@ -47,7 +48,9 @@ export default function Navigation({ navigation }: NavigationProps) {
         targetSections.forEach((section) => {
             observer.observe(section);
         });
-    }, []);
+
+        return () => observer.disconnect();
+    }, [pathname]); // re-scan sections after client-side navigation (e.g. 404 -> home)
 
 
     return (
