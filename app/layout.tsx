@@ -10,7 +10,7 @@ import Footer from "./components/footer";
 export const metadata: Metadata = {
   title: {
     default: '2bait',
-    template: '%s | Next.js Portfolio Starter',
+    template: '%s | 2bait',
   },
   description: 'From Bait to Brilliance',
   openGraph: {
