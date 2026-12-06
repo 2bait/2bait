@@ -4,8 +4,6 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
     title: "Page not found",
-    // Replace the layout's "index, follow" so every robots tag agrees with Next's injected noindex.
-    robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
     description: "This page got off the hook. Every section of the site is still on the radar.",
 };
 
