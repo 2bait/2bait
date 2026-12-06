@@ -18,6 +18,7 @@ export default function Welcome() {
           <span className="pill">Full‑Stack</span>
           <span className="pill">.NET C#</span>
           <span className="pill">Angular</span>
+          <span className="pill">Claude AI</span>
         </div>
 
         <div className="hero-actions">

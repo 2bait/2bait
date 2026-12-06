@@ -11,7 +11,7 @@ export default function Banner () {
             </div>
             <div className="hero-badge">
                 <span className="meta-label">Current Focus</span>
-                <strong>Infor M3 • Edge‑ready APIs • Angular</strong>
+                <strong>Infor M3 • Edge‑ready APIs • Angular • Claude AI</strong>
             </div>
         </div>
     );
