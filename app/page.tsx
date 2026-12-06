@@ -3,6 +3,7 @@ import AboutSection from "./components/sections/about";
 import ExpertiseSection from "./components/sections/expertise";
 import ExperiencesSection from "./components/sections/experience";
 import PublicationSection from "./components/sections/publication";
+import ProjectSection from "./components/sections/project";
 import SkillsSection from "./components/sections/skills";
 import Contact from "./components/sections/contact";
 import HireMe from "./components/shared/hireme";
@@ -26,6 +27,7 @@ export default function HomePage() {
             <HireMe caption="Think we're a good fit?" description="" actionMessage="Let’s Work Together" >
                 <FaFaceSmile />
             </HireMe>
+            <ProjectSection projects={resume.projects} />
             <PublicationSection publications={resume.publications} />
             <Contact />
         </>

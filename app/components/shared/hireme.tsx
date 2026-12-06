@@ -1,3 +1,5 @@
+import SectionLink from './sectionLink';
+
 type HireMeProps = {
     caption: string;
     description: string;
@@ -15,7 +17,7 @@ export default function HireMe({ caption, description, actionMessage, children }
                 <h3>{caption}</h3>
                 <p>{description}</p>
             </div>
-            <a href="#contact" className="hire-cta">{actionMessage}</a>
+            <SectionLink section="contact" className="hire-cta">{actionMessage}</SectionLink>
         </div>
     );
 };

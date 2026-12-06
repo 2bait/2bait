@@ -1,5 +1,7 @@
 'use client'
 
+import SectionLink from '../shared/sectionLink';
+
 type LinkProps = {
     link: string;
     name: string;
@@ -11,8 +13,8 @@ export default function NavigationLink({ link, name, isSelected, onClick }:LinkP
     
   //TODO: add active state based on scroll position over section
     return (
-              <a href={`/#${link}`} className={`nav-link ${(isSelected) ? "nav-link-active" : ""}`} onClick={onClick}>
+              <SectionLink section={link} className={`nav-link ${(isSelected) ? "nav-link-active" : ""}`} onClick={onClick}>
                 {name}
-             </a>
+             </SectionLink>
     )
 };

@@ -12,6 +12,7 @@ const Header: FC = () => {
                 expertise: 'Expertise',
                 skill: 'Skills',
                 experience: 'Experience',
+                project: 'Projects',
                 publication: 'Publications',
                 //education: 'Education',
                 // portfolio: 'Portfolio',

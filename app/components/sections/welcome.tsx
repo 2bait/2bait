@@ -1,6 +1,6 @@
 import Section from '../shared/section';
 import Banner from '../banner';
-import Link from 'next/link'
+import SectionLink from '../shared/sectionLink'
 
 export default function Welcome() {
   return (
@@ -21,12 +21,12 @@ export default function Welcome() {
         </div>
 
         <div className="hero-actions">
-          <Link href="#contact" className="btn btn-primary" scroll={true}>
+          <SectionLink section="contact" className="btn btn-primary">
             Contact me
-          </Link>
-          <Link href="#projects" className="btn btn-secondary" scroll={true}>
+          </SectionLink>
+          <SectionLink section="project" className="btn btn-secondary">
             View projects
-          </Link>
+          </SectionLink>
         </div>
       </div>
 
