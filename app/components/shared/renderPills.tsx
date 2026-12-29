@@ -6,18 +6,16 @@ type RenderPillsProps = {
 
 const RenderPills: FC<RenderPillsProps> = ({ items }) => {
   return (
-    <div>
-      <ul>
-        {items.map((item, i) => (
-          <li
-            key={i}
-            className="pill"
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul>
+      {items.map((item, i) => (
+        <li
+          key={i}
+          className="pill"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 };
 

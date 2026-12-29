@@ -4,11 +4,19 @@ import React, { useEffect, useState } from "react";
 
 import NavigationLink from "./navigation_link";
 import { usePathname } from 'next/navigation'
+import Link from "next/link";
 import { FaBars, FaXmark } from "react-icons/fa6";
+import content from "../../../src/data/content";
+import type { SectionId } from "../../../src/data/content";
 
+
+export type NavigationItem = {
+    id: SectionId;
+    label: string;
+};
 
 type NavigationProps = {
-    navigation: object;
+    navigation: NavigationItem[];
 };
 
 export default function Navigation({ navigation }: NavigationProps) {
@@ -23,6 +31,7 @@ export default function Navigation({ navigation }: NavigationProps) {
     const [isOpen, setOpen] = useState(false);
     const { isDarkMode, toggleDarkMode } = useDarkMode();
     const pathname = usePathname();
+    const text = content.navigation;
 
     useEffect(() => {
         const targetSections = document.querySelectorAll("section");
@@ -55,34 +64,38 @@ export default function Navigation({ navigation }: NavigationProps) {
 
     return (
         <>
-            <div className="nav-logo">From Bait to Brilliance</div>
-            <nav id="nav-menu" className={`nav-menu ${isOpen ? "show" : ""}`}>
+            <Link href="/" className="nav-logo" aria-label={content.brand.homeLinkLabel}>{content.brand.tagline}</Link>
+            <nav id="nav-menu" className={`nav-menu ${isOpen ? "show" : ""}`} aria-label={text.label}>
 
-                {Object.keys(navigation).map((key, index) => {
-                    const navigationName = navigation[key as keyof typeof navigation];
-                    return (
-                        <NavigationLink
-                            key={index}
-                            link={`${key}`}
-                            name={navigationName}
-                            isSelected={visibleSection === key}
-                            onClick={() => { setVisibleSection(key); setOpen(false); }}
-                        />
-                    );
-                })}
+                {navigation.map(({ id, label }) => (
+                    <NavigationLink
+                        key={id}
+                        link={id}
+                        name={label}
+                        isSelected={visibleSection === id}
+                        onClick={() => { setVisibleSection(id); setOpen(false); }}
+                    />
+                ))}
 
 
                 <button id="theme-toggle"
+                    type="button"
                     className="theme-toggle"
                     onClick={toggleDarkMode}
+                    aria-label={isDarkMode ? text.theme.switchToLight : text.theme.switchToDark}
                 >
-                    <span id="themeIcon">{isDarkMode ? '🌙' : '☀️'}</span>
-                    <span id="themeMode">Mode</span>
+                    <span id="themeIcon" aria-hidden="true">{isDarkMode ? '🌙' : '☀️'}</span>
+                    <span id="themeMode">{text.theme.text}</span>
                 </button>
             </nav>
-            <button id="mobile-toggle" onClick={() => setOpen(!isOpen)}>
-
-                {isOpen ? <FaXmark /> : <FaBars />}
+            <button id="mobile-toggle"
+                type="button"
+                onClick={() => setOpen(!isOpen)}
+                aria-controls="nav-menu"
+                aria-expanded={isOpen}
+                aria-label={isOpen ? text.menu.close : text.menu.open}
+            >
+                {isOpen ? <FaXmark aria-hidden="true" /> : <FaBars aria-hidden="true" />}
             </button>
         </>
     );

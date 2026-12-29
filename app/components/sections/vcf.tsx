@@ -1,6 +1,7 @@
 import vCard from '../vcard/vCard';
 import QRCode from 'react-qr-code';
 import { ResumeAbout } from "../../../src/data/types";
+import content from '../../../src/data/content';
 
 type VCardProps = {
     about: ResumeAbout;
@@ -29,13 +30,23 @@ export default function Vcf({ about }:VCardProps)  {
     //vCard.socialUrls['custom'] = 'https://...';
 
 
+    const card = vcf.getFormattedString();
+    const fullName = [about.firstName, about.lastName].filter(Boolean).join(' ');
+    const fileName = fullName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'contact';
+
     return (
         <>
             <div className="qr-code-placeholder">
                 <QRCode size={128}
-                    value={vcf.getFormattedString()} />
+                    value={card}
+                    title={content.about.vcard.qrTitle(fullName)} />
             </div>
-            <a className="qr-caption" download={"card.vcf"} href={`data:,${vcf.getFormattedString()}`}>Scan or save contact details</a>
+            <a className="qr-caption"
+                download={`${fileName}.vcf`}
+                href={`data:text/vcard;charset=utf-8,${encodeURIComponent(card)}`}
+                aria-label={content.about.vcard.downloadLabel(fullName)}>
+                {content.about.vcard.caption}
+            </a>
         </>
     );
 };

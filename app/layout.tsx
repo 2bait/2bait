@@ -6,19 +6,28 @@ import "./assets/css/default.css";
 import "./assets/css/layout.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import resume from "../src/data/resume";
+import { pageTitle, siteDescription, siteName, siteUrl } from "../src/data/profile";
+import content from "../src/data/content";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: '2bait',
-    template: '%s | 2bait',
+    default: `${pageTitle} | ${siteName}`,
+    template: `%s | ${siteName}`,
   },
-  description: 'From Bait to Brilliance',
+  description: siteDescription,
+  authors: [{ name: resume.name, url: `${siteUrl}/` }],
+  creator: resume.name,
   openGraph: {
-    title: '2bait',
-    description: 'From Bait to Brilliance',
-    siteName: '2bait',
-    locale: 'en_US',
-    type: 'website',
+    url: '/',
+    title: pageTitle,
+    description: siteDescription,
+    siteName,
+    locale: content.meta.locale,
+    type: 'profile',
+    firstName: resume.about.firstName,
+    lastName: resume.about.lastName,
   },
 };
 
@@ -38,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang={content.meta.lang}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

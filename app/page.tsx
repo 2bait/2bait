@@ -9,22 +9,33 @@ import Contact from "./components/sections/contact";
 import HireMe from "./components/shared/hireme";
 import { FaFaceSmile, FaHandshake, FaWrench } from "react-icons/fa6";
 import resume from "../src/data/resume";
+import type { Metadata } from "next";
+import { buildPersonJsonLd, jsonLdScript } from "../src/data/profile";
+import content from "../src/data/content";
+
+export const metadata: Metadata = {
+    alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
     return resume ? (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: jsonLdScript(buildPersonJsonLd()) }}
+            />
             <WelcomeSection />
             <AboutSection about={resume.about} />
-            <ExpertiseSection />
-            <HireMe caption="Think we're a good fit?" description="I bring years of hands‑on experience solving real‑world challenges with reliable, scalable solutions." actionMessage="let's connect"  >
+            <ExpertiseSection expertise={resume.expertise} />
+            <HireMe {...content.callToAction.afterExpertise}>
                 <FaHandshake />
             </HireMe>
             <SkillsSection skills={resume.skills} />
-            <HireMe caption="Think that works?" description="I combine a strong technical skillset with adaptability, delivering results across diverse technologies." actionMessage="Let’s Work Together">
+            <HireMe {...content.callToAction.afterSkills}>
                 <FaWrench />
             </HireMe>
             <ExperiencesSection experiences={resume.experiences} />
-            <HireMe caption="Think we're a good fit?" description="" actionMessage="Let’s Work Together" >
+            <HireMe {...content.callToAction.afterExperience}>
                 <FaFaceSmile />
             </HireMe>
             <ProjectSection projects={resume.projects} />

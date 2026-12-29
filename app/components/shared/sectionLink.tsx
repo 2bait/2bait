@@ -2,9 +2,8 @@
 
 import React from 'react';
 
-type SectionLinkProps = {
+type SectionLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'onClick'> & {
     section: string;
-    className?: string;
     onClick?: () => void;
     children: React.ReactNode;
 };
@@ -17,7 +16,7 @@ type SectionLinkProps = {
  * hash (e.g. click "Projects", scroll up, click "Projects" again).
  * From any other page the plain href "/#section" navigates home.
  */
-export default function SectionLink({ section, className, onClick, children }: SectionLinkProps) {
+export default function SectionLink({ section, onClick, children, ...anchorProps }: SectionLinkProps) {
     const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
         onClick?.();
 
@@ -39,7 +38,7 @@ export default function SectionLink({ section, className, onClick, children }: S
     };
 
     return (
-        <a href={`/#${section}`} className={className} onClick={handleClick}>
+        <a {...anchorProps} href={`/#${section}`} onClick={handleClick}>
             {children}
         </a>
     );

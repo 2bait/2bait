@@ -92,6 +92,12 @@ export type ResumeSkill = {
   skillDetails: ResumeSkillDetail[];
 };
 
+export type ResumeExpertise = {
+  title: string;
+  description: string;
+  highlights: BulletPoints;
+};
+
 export type ResumeProject = {
   title?: string;
   titleHref?: string;
@@ -101,11 +107,11 @@ export type ResumeProject = {
 
 export type Resume = {
   name: string;
-  image: string;
   title: string;
   about: ResumeAbout;
   education: ResumeEducation[];
   experiences: ResumeExperiences[];
+  expertise: ResumeExpertise[];
   projects: ResumeProject[];
   publications: ResumePublication[];
   skills: ResumeSkill[];

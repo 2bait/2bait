@@ -1,23 +1,25 @@
 import SectionLink from './sectionLink';
+import content from '../../../src/data/content';
+import type { CallToAction } from '../../../src/data/content';
 
-type HireMeProps = {
-    caption: string;
-    description: string;
-    actionMessage: string;
+type HireMeProps = CallToAction & {
+    /** Decorative icon. */
     children: React.ReactNode;
 };
 
-export default function HireMe({ caption, description, actionMessage, children }: HireMeProps) {
+export default function HireMe({ caption, description, action, children }: HireMeProps) {
     return (
-        <div className="hire-banner">
-            <div className="hire-icon">
+        <aside className="hire-banner" aria-label={caption}>
+            <div className="hire-icon" aria-hidden="true">
                 {children}
             </div>
             <div className="hire-content">
-                <h3>{caption}</h3>
-                <p>{description}</p>
+                <h2>{caption}</h2>
+                {description ? <p>{description}</p> : null}
             </div>
-            <SectionLink section="contact" className="hire-cta">{actionMessage}</SectionLink>
-        </div>
+            <SectionLink section="contact" className="hire-cta" aria-label={content.callToActionLinkLabel(action)}>
+                {action}
+            </SectionLink>
+        </aside>
     );
 };

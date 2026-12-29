@@ -1,17 +1,20 @@
+import content from "../../src/data/content";
+
 export default function Banner () {
+    const { banner } = content.hero;
 
     return (
         <div className="hero-orbit">
             <div className="hero-avatar">
-                    <span>Builder</span>
-                    <p>If only we could change the team dynamics at work...</p>
+                    <span>{banner.role}</span>
+                    <p>{banner.quote}</p>
             </div>
             <div className="hero-pill">
-                <span>12+ yrs</span> experience
+                <span>{banner.experience.value}</span> {banner.experience.label}
             </div>
             <div className="hero-badge">
-                <span className="meta-label">Current Focus</span>
-                <strong>Infor M3 • Edge‑ready APIs • Angular • Claude AI</strong>
+                <span className="meta-label">{banner.focus.label}</span>
+                <strong>{banner.focus.items.join(" • ")}</strong>
             </div>
         </div>
     );

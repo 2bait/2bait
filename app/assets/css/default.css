@@ -444,7 +444,9 @@
    display: flex;
    flex-wrap: wrap;
    gap: var(--s2);
-   margin-bottom: var(--s4);
+   list-style: none;
+   padding: 0;
+   margin: 0 0 var(--s4);
  }
 
  .pill {
@@ -688,6 +690,10 @@
    color: var(--text-muted);
  }
 
+ .contact-address {
+   font-style: normal;
+ }
+
  .contact-list {
    list-style: none;
    padding: 0;
@@ -768,6 +774,9 @@
    display: flex;
    flex-direction: column;
    gap: var(--s2);
+   list-style: none;
+   padding: 0;
+   margin: 0;
  }
 
  .ribbon {
@@ -850,6 +859,7 @@
  }
 
  .project-time {
+   margin: 0;
    font-size: var(--fs-small);
    color: var(--text-muted);
  }
@@ -864,7 +874,8 @@
 
  .timeline {
    position: relative;
-   margin-top: var(--s3);
+   list-style: none;
+   margin: var(--s3) 0 0;
    padding-left: var(--s6);
  }
 
@@ -884,6 +895,7 @@
  }
 
  .timeline-dot {
+   display: block;
    position: absolute;
    left: 7px;
    top: 10px;
@@ -1045,7 +1057,7 @@
    color: var(--banner-accent);
  }
 
- .hire-content h3 {
+ .hire-content h2 {
    margin: 0;
    font-size: 1.8rem;
    font-weight: 700;
@@ -1384,6 +1396,13 @@
    .radar-blip i::after,
    .not-found .parallax-card {
      animation: none;
+   }
+
+   .fade-in-up,
+   .parallax-card {
+     animation: none;
+     opacity: 1;
+     transform: none;
    }
  }
 

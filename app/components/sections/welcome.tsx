@@ -1,32 +1,29 @@
 import Section from '../shared/section';
 import Banner from '../banner';
 import SectionLink from '../shared/sectionLink'
+import content from '../../../src/data/content';
 
 export default function Welcome() {
+  const { hero } = content;
   return (
     <Section id="welcome" className="section-hero" >
       <div className="hero-left fade-in-up">
-        <p className="hero-kicker">Strategic Digital Transformation</p>
-        <h1 className="hero-title">From Bait to Brilliance</h1>
-        <p className="hero-subtitle">
-          We empower Manufacturing firms with a roadmap to digital
-          evolution, making Digital Transformation a strategic advantage.
-        </p>
+        <p className="hero-kicker">{hero.kicker}</p>
+        <h1 className="hero-title">{hero.title}</h1>
+        <p className="hero-subtitle">{hero.subtitle}</p>
 
-        <div className="hero-skills">
-          <span className="pill">Infor M3</span>
-          <span className="pill">Full‑Stack</span>
-          <span className="pill">.NET C#</span>
-          <span className="pill">Angular</span>
-          <span className="pill">Claude AI</span>
-        </div>
+        <ul className="hero-skills" aria-label={hero.skillsLabel}>
+          {hero.skills.map((skill) => (
+            <li key={skill} className="pill">{skill}</li>
+          ))}
+        </ul>
 
         <div className="hero-actions">
-          <SectionLink section="contact" className="btn btn-primary">
-            Contact me
+          <SectionLink section="contact" className="btn btn-primary" aria-label={hero.actions.contact.label}>
+            {hero.actions.contact.text}
           </SectionLink>
-          <SectionLink section="project" className="btn btn-secondary">
-            View projects
+          <SectionLink section="project" className="btn btn-secondary" aria-label={hero.actions.projects.label}>
+            {hero.actions.projects.text}
           </SectionLink>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { ResumeProject } from "../../../src/data/types";
 import RenderableComponent from '../shared/renderableComponent';
 import Section from '../shared/section';
-import { TextHighlight } from '../shared/textHighlight';
+import content from '../../../src/data/content';
 
 type ProjectEntryProps = {
     entry: ResumeProject
@@ -15,16 +15,17 @@ export function ProjectEntry({ entry }: ProjectEntryProps) {
 
     return (
         <article className="card project-card fade-in-up">
-            <div className="project-header">
+            <header className="project-header">
                 <h3>
                     {entry.titleHref ? (
-                        <a href={entry.titleHref} target="_blank" rel="noreferrer">
+                        <a href={entry.titleHref} target="_blank" rel="noopener noreferrer"
+                            aria-label={content.projects.linkLabel(entry.title ?? '')}>
                             {entry.title}
                         </a>
                     ) : entry.title}
                 </h3>
-                {entry.description && <span className="project-time">{entry.description}</span>}
-            </div>
+                {entry.description && <p className="project-time">{entry.description}</p>}
+            </header>
             {entry.body &&
                 entry.body.length > 0 &&
                 entry.body.map((renderable, renderableIndex) => (
@@ -36,15 +37,7 @@ export function ProjectEntry({ entry }: ProjectEntryProps) {
 
 export default function ProjectSection({ projects }: ProjectSectionProps) {
     return (
-        <Section id="project" title="Projects" subtitle={<>
-            Where I create the{" "}
-            <TextHighlight
-                variant="underline"
-                color="neonPurple"
-            >
-                most impact
-            </TextHighlight>
-        </>}>
+        <Section id="project" heading={content.sections.project}>
             <div className="projects-list">
                 {projects.map(function (entry, index) {
                     return (

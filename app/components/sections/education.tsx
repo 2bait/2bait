@@ -1,7 +1,7 @@
 import { ResumeEducation } from "../../../src/data/types";
 import Datetime from '../../../src/utils/datetime';
 import Section from '../shared/section';
-import { TextHighlight } from '../shared/textHighlight';
+import content from '../../../src/data/content';
 
 type EducationEntryProps = {
     entry: ResumeEducation
@@ -31,15 +31,7 @@ export function EducationEntry({ entry }: EducationEntryProps) {
 
 export default function EducationSection({ education }: EducationSectionProps) {
     return (
-        <Section id="education" title="Education" subtitle={<>
-            Where I create the{" "}
-            <TextHighlight
-                variant="underline"
-                color="neonPurple"
-            >
-                most impact
-            </TextHighlight>
-        </>} >
+        <Section id="education" heading={content.sections.education}>
             <div className='card'>
                 {education.map(function (entry, index) {
                     return (

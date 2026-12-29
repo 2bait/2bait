@@ -13,7 +13,8 @@ export default function NavigationLink({ link, name, isSelected, onClick }:LinkP
     
   //TODO: add active state based on scroll position over section
     return (
-              <SectionLink section={link} className={`nav-link ${(isSelected) ? "nav-link-active" : ""}`} onClick={onClick}>
+              <SectionLink section={link} className={`nav-link ${(isSelected) ? "nav-link-active" : ""}`} onClick={onClick}
+                aria-current={isSelected ? 'location' : undefined}>
                 {name}
              </SectionLink>
     )
